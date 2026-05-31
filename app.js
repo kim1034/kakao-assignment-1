@@ -78,24 +78,24 @@ function renderCalendar() {
     const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
     const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
 
-    for (let i = 0; i < firstDayIndex; i++) {
+    for (let i = 0; i < firstDayIndex; i++) {   // 달력 시작 전 빈 칸 채우기
         const emptyDiv = document.createElement('div');
         emptyDiv.className = 'calendar-day empty';
         calendarDays.appendChild(emptyDiv);
     }
 
-    for (let day = 1; day <= totalDays; day++) {
+    for (let day = 1; day <= totalDays; day++) {    // 각 날짜에 대한 div 생성
         const dayDiv = document.createElement('div');
         dayDiv.className = 'calendar-day';
         dayDiv.textContent = day;
 
         const thisDateStr = formatDate(currentYear, currentMonth, day);
 
-        if (thisDateStr === selectedDateStr) {
+        if (thisDateStr === selectedDateStr) {  // 선택된 날짜는 강조 표시
             dayDiv.classList.add('selected');
         }
 
-        const dayTodos = todos.filter(t => t.date === thisDateStr);
+        const dayTodos = todos.filter(t => t.date === thisDateStr); // 해당 날짜에 할 일이 있는지 확인
         if (dayTodos.length > 0) {
             const dotsContainer = document.createElement('div');
             dotsContainer.className = 'dots-container';
@@ -138,7 +138,7 @@ function renderTodos() {
         const contentWrapper = document.createElement('div');
         contentWrapper.className = 'todo-content-wrapper';
 
-        if (todo.isEditing) {
+        if (todo.isEditing) {   // 수정 모드일 때는 입력 필드로 대체
             const editInput = document.createElement('input');
             editInput.type = 'text';
             editInput.className = 'edit-input';
