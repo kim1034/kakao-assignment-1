@@ -1,0 +1,215 @@
+/* 기본 스타일 초기화 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+body {
+    background-color: #f8f9fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+.todo-container {
+    background: #ffffff;
+    width: 100%;
+    max-width: 450px;
+    padding: 2rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+}
+
+h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    color: #222;
+    letter-spacing: -0.5px;
+}
+
+/* 입력창 레이아웃 */
+.input-container {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+}
+
+#todo-input {
+    flex: 1;
+    padding: 0.8rem 1rem;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+#todo-input:focus {
+    border-color: #672be0;
+}
+
+#add-button {
+    background-color: #672be0;
+    color: white;
+    border: none;
+    padding: 0.8rem 1.4rem;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+#add-button:hover {
+    background-color: #5322b5;
+}
+
+/* 필터 탭 UI 스타일 */
+.filter-container {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.filter-btn {
+    flex: 1;
+    background-color: transparent;
+    border: 1px solid transparent;
+    padding: 0.6rem 0;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter-btn:hover {
+    background-color: #f0ebfa;
+    color: #672be0;
+}
+
+/* 클릭되어 활성화된 탭의 시각적 구분 (메인 컬러 적용) */
+.filter-btn.active {
+    background-color: #672be0;
+    color: white;
+    box-shadow: 0 4px 10px rgba(103, 43, 224, 0.2);
+}
+
+/* 리스트 스타일 */
+#todo-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.todo-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    background-color: #fdfdfd;
+    border: 1px solid #f0f0f0;
+    border-radius: 8px;
+    transition: background-color 0.2s, border-color 0.2s;
+}
+
+/* 탭 클릭 시 표시될 확대(Zoom-in/Pop) 애니메이션 정의 */
+@keyframes popIn {
+    0% {
+        opacity: 0;
+        transform: scale(0.85); /* 작게 시작 */
+    }
+    60% {
+        transform: scale(1.02); /* 살짝 커졌다가 */
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1); /* 원래 크기로 복귀 */
+    }
+}
+
+/* 애니메이션을 적용할 클래스 */
+.todo-item.pop-animate {
+    animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+.todo-item.completed-item {
+    background-color: #fafafa;
+    border-color: #e8e8e8;
+}
+
+.todo-text {
+    flex: 1;
+    font-size: 0.95rem;
+    word-break: break-all;
+    margin-right: 10px;
+    color: #444;
+}
+
+.todo-text.completed {
+    text-decoration: line-through;
+    color: #b0b0b0;
+}
+
+.edit-input {
+    flex: 1;
+    padding: 0.4rem 0.6rem;
+    border: 1px solid #672be0;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    outline: none;
+    margin-right: 10px;
+}
+
+.button-group {
+    display: flex;
+    gap: 6px;
+}
+
+.btn {
+    border: none;
+    padding: 0.4rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-complete {
+    background-color: #f0ebfa;
+    color: #672be0;
+}
+
+.btn-complete:hover {
+    background-color: #672be0;
+    color: white;
+}
+
+.btn-edit {
+    background-color: #e9ecef;
+    color: #495057;
+}
+
+.btn-edit:hover {
+    background-color: #dee2e6;
+}
+
+.btn-delete {
+    background-color: #fff0f0;
+    color: #e03131;
+}
+
+.btn-delete:hover {
+    background-color: #e03131;
+    color: white;
+}
