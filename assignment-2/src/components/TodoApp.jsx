@@ -1,12 +1,31 @@
-import Calendar from './Calendar'
+// src/components/TodoApp.jsx
 import TodoInput from './TodoInput'
-import FilterTabs from './FilterTabs'
 import TodoList from './TodoList'
 import { useTodos } from '../hooks/useTodos'
+import { formatDate } from '../utils/date'
 
 export default function TodoApp() {
-  // 중앙에서 todos 상태/로직을 관리 (지금은 껍데기)
-  const { todos } = useTodos()
+  const {
+    todos,
+    addTodo,
+    toggleEditMode,
+    saveEditTodo,
+    toggleCompleteTodo,
+    deleteTodo,
+  } = useTodos()
+
+  // 임시: 오늘 날짜 (Step 4에서 selectedDate로 교체 예정)
+  const today = new Date()
+  const todayStr = formatDate(
+    today.getFullYear(),
+    today.getMonth(),
+    today.getDate()
+  )
+
+  // TodoInput에서 (text, category)를 받아 date를 채워 addTodo 호출
+  const handleAdd = (text, category) => {
+    addTodo(text, todayStr, category)
+  }
 
   return (
     <div className="max-w-2xl mx-auto p-4 space-y-4">
@@ -14,10 +33,15 @@ export default function TodoApp() {
         🟡 Todo Calendar
       </h1>
 
-      <Calendar />
-      <TodoInput />
-      <FilterTabs />
-      <TodoList todos={todos} />
+      <TodoInput onAdd={handleAdd} />
+
+      <TodoList
+        todos={todos}
+        onToggleComplete={toggleCompleteTodo}
+        onToggleEdit={toggleEditMode}
+        onSaveEdit={saveEditTodo}
+        onDelete={deleteTodo}
+      />
     </div>
   )
 }

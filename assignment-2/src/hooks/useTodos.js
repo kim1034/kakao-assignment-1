@@ -1,24 +1,51 @@
 // src/hooks/useTodos.js
 import { useState } from 'react'
 
-// todos 상태 + CRUD 로직을 캡슐화하는 커스텀 훅 (Step 2~5에서 구현)
 export function useTodos() {
   const [todos, setTodos] = useState([])
 
-  // TODO(Step 2): 추가
-  const addTodo = (text, date, category) => {}
+  // 추가: 새 객체를 만들어 기존 배열 뒤에 붙임
+  const addTodo = (text, date, category) => {
+    const newTodo = {
+      id: Date.now(),
+      text,
+      date,
+      category,
+      isCompleted: false,
+      isEditing: false,
+    }
+    setTodos((prev) => [...prev, newTodo])
+  }
 
-  // TODO(Step 2): 인라인 수정 모드 진입
-  const toggleEditMode = (id) => {}
+  // 인라인 수정 모드 진입
+  const toggleEditMode = (id) => {
+    setTodos((prev) =>
+      prev.map((t) => (t.id === id ? { ...t, isEditing: true } : t))
+    )
+  }
 
-  // TODO(Step 2): 수정 저장
-  const saveEditTodo = (id, newText) => {}
+  // 수정 저장
+  const saveEditTodo = (id, newText) => {
+    setTodos((prev) =>
+      prev.map((t) =>
+        t.id === id ? { ...t, text: newText, isEditing: false } : t
+      )
+    )
+  }
 
-  // TODO(Step 2): 완료 토글
-  const toggleCompleteTodo = (id) => {}
+  // 완료 토글
+  const toggleCompleteTodo = (id) => {
+    setTodos((prev) =>
+      prev.map((t) =>
+        t.id === id ? { ...t, isCompleted: !t.isCompleted } : t
+      )
+    )
+  }
 
-  // TODO(Step 2): 삭제
-  const deleteTodo = (id) => {}
+  // 삭제
+  const deleteTodo = (id) => {
+    setTodos((prev) => prev.filter((t) => t.id !== id))
+  }
 
   return {
     todos,
