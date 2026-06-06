@@ -3,6 +3,7 @@ import { useState } from 'react'
 import TodoInput from './TodoInput'
 import TodoList from './TodoList'
 import FilterTabs from './FilterTabs'
+import Calendar from './Calendar'
 import { useTodos } from '../hooks/useTodos'
 import { formatDate } from '../utils/date'
 
@@ -16,27 +17,31 @@ export default function TodoApp() {
     deleteTodo,
   } = useTodos()
 
-  // ⭐ 추가: 필터 상태 (기본값 'all')
   const [filter, setFilter] = useState('all')
 
-  // 임시: 오늘 날짜 (Step 4에서 selectedDate로 교체 예정)
+  // ⭐ 임시 todayStr → selectedDate 상태로 변경 (기본값: 오늘)
   const today = new Date()
-  const todayStr = formatDate(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate()
+  const [selectedDate, setSelectedDate] = useState(
+    formatDate(today.getFullYear(), today.getMonth(), today.getDate())
   )
 
+  // ⭐ 추가 시 selectedDate 날짜로 저장
   const handleAdd = (text, category) => {
-    addTodo(text, todayStr, category)
+    addTodo(text, selectedDate, category)
   }
 
-  // ⭐ 파생 상태: filter에 따라 걸러낸 새 배열 (원본 todos는 그대로!)
-  const filteredTodos = todos.filter((todo) => {
-    if (filter === 'active') return !todo.isCompleted   // 진행중
-    if (filter === 'completed') return todo.isCompleted // 완료
-    return true                                         // 전체
-  })
+  // ⭐ 파생 상태: 선택된 날짜 + 필터 둘 다 적용
+  const filteredTodos = todos
+    .filter((todo) => todo.date === selectedDate) // 1) 선택된 날짜만
+    .filter((todo) => {                           // 2) 상태 필터
+      if (filter === 'active') return !todo.isCompleted
+      if (filter === 'completed') return todo.isCompleted
+      return true
+    })
+
+  const activeCount = todos.filter(
+    (t) => t.date === selectedDate && !t.isCompleted
+  ).length
 
   return (
     <div className="max-w-2xl mx-auto p-4 space-y-4">
@@ -44,12 +49,26 @@ export default function TodoApp() {
         🟡 Todo Calendar
       </h1>
 
+      {/* ⭐ 캘린더 추가 */}
+      <Calendar
+        todos={todos}
+        selectedDate={selectedDate}
+        onSelectDate={setSelectedDate}
+      />
+
+      {/* 선택된 날짜 표시 */}
+      <p className="text-center text-gray-600 font-medium">
+        📅 {selectedDate}
+      </p>
+
       <TodoInput onAdd={handleAdd} />
 
-      {/* ⭐ 필터 탭 추가 */}
       <FilterTabs filter={filter} onChange={setFilter} />
 
-      {/* ⭐ todos 대신 filteredTodos를 넘김 */}
+      <p className="text-center text-sm text-gray-500">
+        남은 할 일: {activeCount}개
+      </p>
+
       <TodoList
         todos={filteredTodos}
         onToggleComplete={toggleCompleteTodo}
