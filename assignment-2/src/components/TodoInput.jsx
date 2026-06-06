@@ -1,25 +1,26 @@
 // src/components/TodoInput.jsx
-import { useState } from 'react'
+import { useState } from "react";
 
 export default function TodoInput({ onAdd }) {
-  const [text, setText] = useState('')
-  const [category, setCategory] = useState('personal')
+  const [text, setText] = useState("");
+  const [category, setCategory] = useState("personal");
 
   const handleAdd = () => {
     // 빈 입력값 검증
-    if (text.trim() === '') {
-      alert('할 일 내용을 작성해주세요!')
-      return
+    if (text.trim() === "") {
+      alert("할 일 내용을 작성해주세요!");
+      return;
     }
-    onAdd(text.trim(), category)
-    setText('') // 입력창 비우기
-  }
+    onAdd(text.trim(), category);
+    setText(""); // 입력창 비우기
+  };
 
   const handleKeyPress = (e) => {
-    if (e.key === 'Enter') handleAdd()
-  }
+    if (e.key === "Enter") handleAdd();
+  };
 
-  return (      // date는 step4에서 sleectedDate를 추가
+  return (
+    // date는 step4에서 sleectedDate를 추가
     <div className="flex gap-2 border p-3 rounded">
       <input
         type="text"
@@ -45,5 +46,5 @@ export default function TodoInput({ onAdd }) {
         추가
       </button>
     </div>
-  )
+  );
 }

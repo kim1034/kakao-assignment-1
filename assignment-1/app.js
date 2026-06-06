@@ -75,17 +75,17 @@ function renderCalendar() {
     calendarDays.innerHTML = '';
     calendarTitle.textContent = `${currentYear}년 ${currentMonth + 1}월`;
 
-    const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();
-    const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate();
+    const firstDayIndex = new Date(currentYear, currentMonth, 1).getDay();  // 해당 월의 1일이 무슨 요일인지 계산 (0: 일요일, 6: 토요일)
+    const totalDays = new Date(currentYear, currentMonth + 1, 0).getDate(); // 해당 월의 총 일 수 계산
 
     for (let i = 0; i < firstDayIndex; i++) {   // 달력 시작 전 빈 칸 채우기
-        const emptyDiv = document.createElement('div');
+        const emptyDiv = document.createElement('div'); // 빈 칸 div 생성
         emptyDiv.className = 'calendar-day empty';
         calendarDays.appendChild(emptyDiv);
     }
 
     for (let day = 1; day <= totalDays; day++) {    // 각 날짜에 대한 div 생성
-        const dayDiv = document.createElement('div');
+        const dayDiv = document.createElement('div');   // 날짜 div 생성
         dayDiv.className = 'calendar-day';
         dayDiv.textContent = day;
 
@@ -97,12 +97,12 @@ function renderCalendar() {
 
         const dayTodos = todos.filter(t => t.date === thisDateStr); // 해당 날짜에 할 일이 있는지 확인
         if (dayTodos.length > 0) {
-            const dotsContainer = document.createElement('div');
+            const dotsContainer = document.createElement('div');    // 할 일 존재 표시용 점들을 담는 컨테이너
             dotsContainer.className = 'dots-container';
 
-            const uniqueCategories = [...new Set(dayTodos.map(t => t.category))];
+            const uniqueCategories = [...new Set(dayTodos.map(t => t.category))];   // 해당 날짜의 할 일에서 중복 없는 카테고리 추출
             uniqueCategories.forEach(cat => {
-                const dot = document.createElement('span');
+                const dot = document.createElement('span'); // 카테고리별 점 생성
                 dot.className = `dot ${cat}`;
                 dotsContainer.appendChild(dot);
             });
@@ -132,14 +132,14 @@ function renderTodos() {
     const filteredTodos = todos.filter(todo => todo.date === selectedDateStr);
 
     filteredTodos.forEach(todo => {
-        const li = document.createElement('li');
+        const li = document.createElement('li');    // 할 일 항목 li 요소 생성
         li.className = 'todo-item';
 
-        const contentWrapper = document.createElement('div');
+        const contentWrapper = document.createElement('div');   // 텍스트와 배지를 감싸는 컨테이너
         contentWrapper.className = 'todo-content-wrapper';
 
         if (todo.isEditing) {   // 수정 모드일 때는 입력 필드로 대체
-            const editInput = document.createElement('input');
+            const editInput = document.createElement('input');  // 수정 입력 필드
             editInput.type = 'text';
             editInput.className = 'edit-input';
             editInput.value = todo.text;
@@ -148,11 +148,11 @@ function renderTodos() {
             });
             contentWrapper.appendChild(editInput);
         } else {
-            const badge = document.createElement('span');
+            const badge = document.createElement('span');   // 카테고리 배지
             badge.className = `category-badge ${todo.category}`;
             badge.textContent = todo.category === 'personal' ? '개인' : todo.category === 'study' ? '공부' : '기타';
             
-            const textSpan = document.createElement('span');
+            const textSpan = document.createElement('span');    // 할 일 텍스트
             textSpan.className = `todo-text ${todo.isCompleted ? 'completed' : ''}`;
             textSpan.textContent = todo.text;
 
@@ -160,15 +160,15 @@ function renderTodos() {
             contentWrapper.appendChild(textSpan);
         }
 
-        const buttonGroup = document.createElement('div');
+        const buttonGroup = document.createElement('div');  // 버튼 그룹 컨테이너
         buttonGroup.className = 'button-group';
 
-        const completeBtn = document.createElement('button');
+        const completeBtn = document.createElement('button');   // 완료/취소 버튼
         completeBtn.className = 'btn btn-complete';
         completeBtn.textContent = todo.isCompleted ? '취소' : '완료';
         completeBtn.addEventListener('click', () => toggleCompleteTodo(todo.id));
 
-        const editBtn = document.createElement('button');
+        const editBtn = document.createElement('button');   // 수정/저장 버튼
         editBtn.className = 'btn btn-edit';
         editBtn.textContent = todo.isEditing ? '저장' : '수정';
         editBtn.addEventListener('click', () => {
@@ -180,7 +180,7 @@ function renderTodos() {
             }
         });
 
-        const deleteBtn = document.createElement('button');
+        const deleteBtn = document.createElement('button'); // 삭제 버튼
         deleteBtn.className = 'btn btn-delete';
         deleteBtn.textContent = '삭제';
         deleteBtn.addEventListener('click', () => deleteTodo(todo.id));
